@@ -22,7 +22,7 @@ A responsive weather dashboard with AI-powered analysis and trip-plan support. T
 | Layer     | Technology                                      |
 |-----------|-------------------------------------------------|
 | Frontend  | React, Vite, Chart.js, Clerk, react-hot-toast   |
-| Backend   | Node.js, Express, Multer, pdf-parse             |
+| Backend   | Node.js, Express, Multer, pdf-parse, pdfreader |
 | AI        | Google Gemini API                               |
 | Weather   | OpenWeatherMap API                              |
 
@@ -95,13 +95,14 @@ Open the frontend in your browser at `http://localhost:5173`.
 
 - The **forecast analysis** button shows AI-generated weather advice after loading forecast data.
 - The **trip plan analysis** section accepts travel or event plans in PDF/TXT format and returns practical preparation tips.
+- **PDF Support:** Some PDF files may fail to parse due to corrupted XRef tables. If you encounter PDF parsing errors, try converting your document to TXT format for better reliability.
 - Keep your API keys safe and do not commit them to source control.
 
 ---
 
 ## 💡 Development Notes
 
-- The backend uses `multer` for file uploads and `pdf-parse` to extract text from PDF files.
+- The backend uses `multer` for file uploads and `pdf-parse` + `pdfreader` as fallback to extract text from PDF files.
 - The current AI model is defined by `GEMINI_MODEL` in `server/.env`.
 - If Gemini quota is exhausted, the app gracefully returns a fallback message instead of crashing.
 
